@@ -1,0 +1,23 @@
+export module aoc:read_input;
+import gs;
+
+static string session_cookie_header() {
+#ifdef _MSC_VER
+#pragma warning(push)
+#pragma warning(disable: 4996) // std::getenv is flagged as unsafe by MSVC
+#endif
+    char const* token = std::getenv("ADVENT_OF_CODE_SESSION");
+#ifdef _MSC_VER
+#pragma warning(pop)
+#endif
+
+    if (!token || *token == '\0')
+        throw std::runtime_error("ADVENT_OF_CODE_SESSION is not set");
+
+    return fmt("Cookie: session={}", token);
+}
+
+export string read_input(int year, int day) {
+    auto options = http::request_options{session_cookie_header()};
+    return io::read_text(http::get(fmt("https://adventofcode.com/{}/day/{}/input", year, day), options));
+}
