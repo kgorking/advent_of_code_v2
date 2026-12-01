@@ -18,6 +18,14 @@ static string session_cookie_header() {
 }
 
 export string read_input(int year, int day) {
-    auto options = http::request_options{session_cookie_header()};
-    return io::read_text(http::get(fmt("https://adventofcode.com/{}/day/{}/input", year, day), options));
+    string path = fmt("input_{}_day{:02}.txt", year, day);
+    io::file f(path);
+    if (f) {
+        return io::read_text(f);
+    } else {
+        auto options = http::request_options{session_cookie_header()};
+        string s = io::read_text(http::get(fmt("https://adventofcode.com/{}/day/{}/input", year, day), options));
+        io::write_text(path, s);
+        return s;
+    }
 }

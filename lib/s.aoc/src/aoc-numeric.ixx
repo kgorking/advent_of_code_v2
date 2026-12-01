@@ -23,6 +23,26 @@ auto histogram(Cont const& container) -> std::pair<std::map<KeyType, int>, int> 
 }
 
 // Create a histogram from the container
+// Returns a pair of std::map and the maximum histogram value
+template <int N, std::ranges::input_range Cont, typename KeyType = Cont::value_type>
+	requires (N > 0)
+auto histogram_top_n(Cont const& container, auto&& comp = std::less{}) -> std::pair<std::map<KeyType, int>, std::array<int, N>> {
+	std::map<KeyType, int> map;
+	for (auto const& v : container) {
+		++map[v];
+	}
+
+	std::array<std::pair<KeyType, int>, N> max{};
+	std::ranges::partial_sort_copy(
+		map,
+		max,
+		[&comp](auto a, auto b) { return comp(a.second, b.second); });
+
+	std::array<int, N> max_keys{max[0].first, max[1].first, max[2].first};
+	return {map, max_keys};
+}
+
+// Create a histogram from the container
 // Returns a vector
 template <std::ranges::input_range Cont, typename KeyType = Cont::value_type>
 auto histogram_vec(Cont const& container) -> std::vector<KeyType> {
