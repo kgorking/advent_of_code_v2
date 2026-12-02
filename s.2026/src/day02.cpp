@@ -17,9 +17,8 @@ static uint64 part2(std::string_view path) {
     std::array<int, 6> counting_sort{};
     for (char c : path) counting_sort[waypoints.find(c)]++;
 
-    // ?
-    int last = -1;
-    return 6 * path.size() - (5 - 2*std::ranges::count_if(counting_sort, [&last](int n) { return n == 0 && std::exchange(last, n) == 0; }));
+    return 6 * path.size() // same as summing 6*counting_sort[i] for i in 0..5 
+        - (5 - 2*std::ranges::count_if(counting_sort, [last = -1](int n) mutable { return n == 0 && std::exchange(last, n) == 0; }));     // tf is this?
 }
 
 static test t1("Day 02 - Sample", [] {
