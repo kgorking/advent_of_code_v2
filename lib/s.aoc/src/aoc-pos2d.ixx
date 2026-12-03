@@ -61,8 +61,8 @@ struct pos2d {
 	}
 
 	// Rotate the vector ccw
-	[[nodiscard]] constexpr void rotate() {
-		*this = rotated();
+	[[nodiscard]] constexpr pos2d rotate() {
+		return *this = rotated();
 	}
 
 	// Add this positions neighbours to a container

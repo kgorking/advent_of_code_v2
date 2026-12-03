@@ -21,7 +21,7 @@ static uint64 part2(std::string_view path) {
         - (5 - 2*std::ranges::count_if(counting_sort, [last = -1](int n) mutable { return n == 0 && std::exchange(last, n) == 0; }));     // tf is this?
 }
 
-static test t1("Day 02 - Sample", [] {
+static test t1("Sample", [] {
     test::equals(part1("rrr"sv), 3*6);
     test::equals(part1("obbvb"sv), 16);
     test::equals(part1("roygbv"sv), 11);
@@ -33,19 +33,19 @@ static test t1("Day 02 - Sample", [] {
     test::equals(part2("roygbvroygbvroygbv"sv), 103);
 });
 
-static test t2("Day 02 - Actual", [] {
+static test t2("Actual", [] {
     string input = read_input(2026, 2);
     test::equals(part1(input), 3625);
     test::equals(part2(input), 6007);
 });
 
-static benchmark b1("Day 02 - Part 1", [](benchmark::context &ctx) {
+static benchmark b1("Part 1", [](benchmark::context &ctx) {
     string input = read_input(2026, 2);
     while (ctx.keep_running())
         part1(input);
 });
 
-static benchmark b2("Day 02 - Part 2", [](benchmark::context &ctx) {
+static benchmark b2("Part 2", [](benchmark::context &ctx) {
     string input = read_input(2026, 2);
     while (ctx.keep_running())
         part2(input);

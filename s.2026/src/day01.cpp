@@ -43,7 +43,7 @@ static test t2("Actual", [] {
     test::equals(part2(vec), 445611491);
 });
 
-static benchmark b1("Day 01 - Part 1", [](benchmark::context &ctx) {
+static benchmark b1("Part 1", [](benchmark::context &ctx) {
     string input = read_input(2026, 1);
     auto vec = input.split('\n').map(&string::to_int<int16>).to<std::vector>();
 
@@ -51,7 +51,7 @@ static benchmark b1("Day 01 - Part 1", [](benchmark::context &ctx) {
         part1(vec);
 });
 
-static benchmark b2("Day 01 - Part 2", [](benchmark::context &ctx) {
+static benchmark b2("Part 2", [](benchmark::context &ctx) {
     string input = read_input(2026, 1);
     auto vec = input.split('\n').map(&string::to_int<int16>).to<std::vector>();
 

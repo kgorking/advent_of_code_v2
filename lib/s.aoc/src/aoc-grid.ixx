@@ -20,6 +20,18 @@ struct grid {
 		return { -1, -1 };
 	}
 
+	std::vector<kg::pos2di> find_all(base_type val) const {
+		std::vector<kg::pos2di> v{};
+
+		for (auto [y, line] : ref | std::views::enumerate) {
+			for (auto [x, c] : line | std::views::enumerate)
+				if (c == val)
+					v.emplace_back((int)x, (int)y);
+		}
+
+		return v;
+	}
+
 	constexpr auto coords() const {
 		return ref | kg::views::coord2d;
 	}

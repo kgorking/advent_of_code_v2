@@ -17,17 +17,25 @@ static string session_cookie_header() {
     return fmt("Cookie: session={}", token);
 }
 
+static void remove_trailing_newline(string& s) {
+    if (s.ends_with('\n')) {
+        s.remove_postfix(1);
+        if (s.ends_with('\r'))
+            s.remove_postfix(1);
+    }
+}
+
 export string read_input(int year, int day) {
     string path = fmt("input_{}_day{:02}.txt", year, day);
     io::file f(path);
     if (f) {
         string s = io::read_text(f);
-        s.remove_postfix(1); // Remove trailing newline
+        remove_trailing_newline(s);
         return s;
     } else {
         auto options = http::request_options{session_cookie_header()};
         string s = io::read_text(http::get(fmt("https://adventofcode.com/{}/day/{}/input", year, day), options));
-        s.remove_postfix(1); // Remove trailing newline
+        remove_trailing_newline(s);
         io::write_text(path, s);
         return s;
     }
