@@ -3,20 +3,6 @@ import aoc;
 using namespace std::literals;
 
 template <int N>
-static auto grid_to_bitset(string grid) -> std::array<std::array<bool, N>, N> {
-    return grid
-        .split('\n')
-        .map([](string s) {
-            std::array<bool, N> arr{};
-            for (int i=0; i<arr.size(); i++)
-                arr[i] = s[i] == '#';
-            return arr;
-        })
-        .chunk<N>()
-        .to();
-}
-
-template <int N>
 static uint64 part1(std::array<std::array<bool, N>, N> grid) {
     uint64 count = 0;
     std::vector<int> trees{};
@@ -68,6 +54,20 @@ static uint64 part2(std::array<std::array<bool, N>, N> forrest) {
     }
 
     return count;
+}
+
+template <int N>
+static auto grid_to_bitset(string grid) -> std::array<std::array<bool, N>, N> {
+    return grid
+        .split('\n')
+        .map([](string s) {
+            std::array<bool, N> arr{};
+            for (int i=0; i<arr.size(); i++)
+                arr[i] = s[i] == '#';
+            return arr;
+        })
+        .chunk<N>()
+        .to();
 }
 
 static test t1("Sample", [] {
