@@ -32,19 +32,17 @@ static uint64 part1(std::array<std::array<bool, N>, N> grid) {
 
 template <int N>
 static uint64 part2(std::array<std::array<bool, N>, N> forrest) {
-    uint64 count = 0;
-
     kg::grid g {forrest};
-    std::vector<kg::pos2di> trees{g.find_all(1)};
-
-    for (int i = 0; i < trees.size() - 1; i++) {
-        for (int j=i+1; j < trees.size(); j++) {
-            auto const tree1 = trees[i];
+    std::vector<kg::pos2di> trees{g.find_all_order_x(1)};
+    
+    uint64 count = 0;
+    for (uint64 i = 0; i < trees.size() - 1; i++) {
+        auto const tree1 = trees[i];
+        
+        for (uint64 j=i+1; j < trees.size(); j++) {
             auto const tree2 = trees[j];
-            if (tree1.x >= tree2.x || tree1.y > tree2.y) {
-                // Only check trees to my right and above me
-                continue;
-            }
+            if (tree1.x == tree2.x) continue;
+            if (tree1.y < tree2.y) continue;
 
             auto offset = tree2 - tree1;
             kg::pos2di const tree3 = tree2 + offset.rotate();

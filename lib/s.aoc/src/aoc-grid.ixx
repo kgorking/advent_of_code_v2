@@ -23,10 +23,23 @@ struct grid {
 	std::vector<kg::pos2di> find_all(base_type val) const {
 		std::vector<kg::pos2di> v{};
 
-		for (auto [y, line] : ref | std::views::enumerate) {
-			for (auto [x, c] : line | std::views::enumerate)
-				if (c == val)
-					v.emplace_back((int)x, (int)y);
+		for (int x = 0; x < ref[0].size(); x++) {
+			for (int y = 0; y < ref.size(); y++)
+				if (ref[y][x] == val)
+					v.emplace_back(x, y);
+		}
+
+		return v;
+	}
+
+	std::vector<kg::pos2di> find_all_order_x(base_type val) const {
+		std::vector<kg::pos2di> v{};
+
+		for (int x = 0; x < ref[0].size(); x++) {
+			for (int y = 0; y < ref.size(); y++) {
+				if (ref[y][x] == val)
+					v.emplace_back(x, y);
+			}
 		}
 
 		return v;
